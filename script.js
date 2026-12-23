@@ -48,7 +48,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // WhatsApp düğmeleri
   document.querySelectorAll("[data-whatsapp]").forEach((el) => {
     const url = new URL(el.href);
-    url.searchParams.set("text", AYARLAR.whatsappMesaji);
+    const model = el.dataset.whatsapp;
+    const mesaj = model
+      ? `Merhaba, ${model} hakkında bilgi ve fiyat alabilir miyim?`
+      : AYARLAR.whatsappMesaji;
+    url.searchParams.set("text", mesaj);
     el.href = url.href;
   });
 
