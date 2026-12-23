@@ -1,11 +1,8 @@
 // Buğlem Yaylı Yatakları - küçük site ayarları
 //
-// Telefon, WhatsApp ve e-posta bilgilerini SADECE bu bölüme yazman yeterli.
-// Boş bıraktığın alanlarda ilgili düğme sayfadaki İletişim bölümüne gider.
+// Telefon metni ve WhatsApp bağlantısı index.html içindeki İletişim bölümünde.
 
 const AYARLAR = {
-  telefon: "+905367312392",
-  whatsapp: "",  // örnek: "905551112233"   (başında + olmadan, boşluksuz)
   eposta: "",    // örnek: "bilgi@siteadi.com"
   whatsappMesaji: "Merhaba, yatak modelleri ve fiyatları hakkında bilgi almak istiyorum.",
 };
@@ -50,22 +47,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // WhatsApp düğmeleri
   document.querySelectorAll("[data-whatsapp]").forEach((el) => {
-    if (AYARLAR.whatsapp) {
-      const mesaj = encodeURIComponent(AYARLAR.whatsappMesaji);
-      el.href = "https://wa.me/" + AYARLAR.whatsapp + "?text=" + mesaj;
-      el.target = "_blank";
-      el.rel = "noopener";
-    }
-  });
-
-  // Telefon bağlantıları ve yazıları
-  document.querySelectorAll("[data-telefon]").forEach((el) => {
-    if (AYARLAR.telefon) {
-      el.href = "tel:" + AYARLAR.telefon;
-      if (el.hasAttribute("data-yaz")) {
-        el.textContent = AYARLAR.telefon.replace(/^\+90(\d{3})(\d{3})(\d{2})(\d{2})$/, "0$1 $2 $3 $4");
-      }
-    }
+    const url = new URL(el.href);
+    url.searchParams.set("text", AYARLAR.whatsappMesaji);
+    el.href = url.href;
   });
 
   // E-posta bağlantıları ve yazıları
