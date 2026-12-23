@@ -11,6 +11,14 @@ const AYARLAR = {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Menü satır sayısı değiştiğinde bölüm başlıkları menünün altında kalmasın.
+  const header = document.querySelector(".header");
+  if (header && "ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--header-height", header.offsetHeight + "px");
+    }).observe(header);
+  }
+
   // Altbilgideki yılı otomatik güncelle
   const yil = document.getElementById("yil");
   if (yil) {
