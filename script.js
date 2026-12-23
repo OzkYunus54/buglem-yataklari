@@ -4,7 +4,7 @@
 // Boş bıraktığın alanlarda ilgili düğme sayfadaki İletişim bölümüne gider.
 
 const AYARLAR = {
-  telefon: "",   // örnek: "+905551112233"  (başında + ve ülke kodu, boşluksuz)
+  telefon: "+905367312392",
   whatsapp: "",  // örnek: "905551112233"   (başında + olmadan, boşluksuz)
   eposta: "",    // örnek: "bilgi@siteadi.com"
   whatsappMesaji: "Merhaba, yatak modelleri ve fiyatları hakkında bilgi almak istiyorum.",
@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (AYARLAR.telefon) {
       el.href = "tel:" + AYARLAR.telefon;
       if (el.hasAttribute("data-yaz")) {
-        el.textContent = AYARLAR.telefon;
+        el.textContent = AYARLAR.telefon.replace(/^\+90(\d{3})(\d{3})(\d{2})(\d{2})$/, "0$1 $2 $3 $4");
       }
     }
   });
